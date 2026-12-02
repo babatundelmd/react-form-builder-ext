@@ -1225,7 +1225,7 @@ export default class FormElementsEdit extends React.Component {
 
                 <select
                   className="form-control"
-                  value={this.props.element.method}
+                  value={this.props.element.dependentField || ""}
                   onBlur={this.updateElement.bind(this)}
                   onChange={this.editElementProp.bind(
                     this,

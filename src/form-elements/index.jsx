@@ -1761,6 +1761,19 @@ class SmartAdaptorDropdown extends React.Component {
     this.inputField = React.createRef();
   }
 
+  getFilteredOptions() {
+    const { data, resultData } = this.props;
+    if (data?.isCascade) {
+      const dependentValue = resultData?.[data.dependentField];
+      return (
+        data.options?.filter(
+          (opt) => opt.key?.toString() === dependentValue?.toString(),
+        ) || []
+      );
+    }
+    return data?.options || [];
+  }
+
   render() {
     const props = {};
     props.className = "form-control";
@@ -1789,7 +1802,7 @@ class SmartAdaptorDropdown extends React.Component {
         <div className="form-group">
           <ComponentLabel {...this.props} />
           <select {...props}>
-            {this.props.data.options?.map((option, idx) => {
+            {this.getFilteredOptions().map((option, idx) => {
               const this_key = `preview_${option.id}_${idx}`;
               return (
                 <option value={option.value} key={this_key}>

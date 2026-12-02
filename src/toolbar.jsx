@@ -208,6 +208,7 @@ class Toolbar extends React.Component {
         field_name: 'smartadaptor_dropdown_',
         options: [],
         canReadOnly: true,
+        canUseCascade: true,
       },
       {
         key: 'CustomSelect',
